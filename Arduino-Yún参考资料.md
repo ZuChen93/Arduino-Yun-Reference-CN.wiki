@@ -16,7 +16,7 @@ Bridge库用于实现两个处理器之间的通讯，它可以让Arduino的sket
   
 **AVR Arduino 微控制器**
 
-|||
+| | |
 | ------------- |-------------|
 |处理器			|ATmega32u4
 |工作电压		|5V
@@ -33,8 +33,8 @@ Bridge库用于实现两个处理器之间的通讯，它可以让Arduino的sket
 
 **Linux 微处理器**
 
-|||
-| ------------- |
+| | |
+| ------------- |-------------|
 |处理器			|Atheros AR9331
 |架构			|MIPS @400MHz
 |工作电压		|3.3V
@@ -140,4 +140,3 @@ Yún的PCB电路板长2.7英寸，宽2.1英寸[不计USB接口(with the USB conn
 
 ##使用您的Yún
 这里有一篇详细的[入门指南](https://www.arduino.cc/en/Guide/ArduinoYun)和一些[函数库参考页面](https://www.arduino.cc/en/Reference/YunBridgeLibrary)中的教程供您参考。
-
