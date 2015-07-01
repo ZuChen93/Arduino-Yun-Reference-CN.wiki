@@ -1,4 +1,7 @@
 #Arduino Yún
+
+*原地址：https://www.arduino.cc/en/Main/ArduinoBoardYun*
+
 ![Arduino Yún正面](http://www.arduino.cc/en/uploads/Main/ArduinoYunFront_2_450px.jpg)![Arduino Yún反面](http://www.arduino.cc/en/uploads/Main/ArduinoYunBack_2_450px.jpg)
 ##概述
 Arduino Yún是一款基于ATmega32U4和Atheros AR9331的微控制器版。Atheros处理器运行 OpenWrt-Yun系统，它是基于OpenWrt系统的Linux发行版本。此板卡内置以太网接口、 WiFi 模块、一个USB Type-A接口、一个micro SD卡插槽、20路数字I/O端口（其中7个可以用于PWM输出, 12个用于模拟量输入）、一个16 MHz有源晶振、1个micro USB接口、1个ICSP插口和3个复位开关。
