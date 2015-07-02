@@ -1,6 +1,6 @@
 #升级Yún上的OpenWrt-Yun系统镜像
 
-*原地址：https://www.arduino.cc/en/Tutorial/YunSysupgrade*
+> 原地址：https://www.arduino.cc/en/Tutorial/YunSysupgrade
 
 升级或者重新安装Yún上的OpenWrt-Yun镜像，您需要从[下载页面](https://www.arduino.cc/en/Main/Software#toc8)下载系统镜像的压缩包文件。当你解压压缩包后，将二进制镜像文件移动到microSD卡的根目录中并将其插到Yún的卡槽内。
 

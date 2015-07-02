@@ -1,6 +1,6 @@
 #Arduino Yún
 
-> 原地址：https://www.arduino.cc/en/Main/ArduinoBoardYun*
+> 原地址：https://www.arduino.cc/en/Main/ArduinoBoardYun
 
 ![Arduino Yún正面](http://www.arduino.cc/en/uploads/Main/ArduinoYunFront_2_450px.jpg)![Arduino Yún反面](http://www.arduino.cc/en/uploads/Main/ArduinoYunBack_2_450px.jpg)
 ##概述
