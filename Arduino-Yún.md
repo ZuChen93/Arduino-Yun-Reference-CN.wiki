@@ -1,6 +1,6 @@
 #Arduino Yún
 
-*原地址：https://www.arduino.cc/en/Main/ArduinoBoardYun*
+> 原地址：https://www.arduino.cc/en/Main/ArduinoBoardYun*
 
 ![Arduino Yún正面](http://www.arduino.cc/en/uploads/Main/ArduinoYunFront_2_450px.jpg)![Arduino Yún反面](http://www.arduino.cc/en/uploads/Main/ArduinoYunBack_2_450px.jpg)
 ##概述
@@ -8,11 +8,12 @@ Arduino Yún是一款基于ATmega32U4和Atheros AR9331的微控制器版。Ather
 
 **提示：在某些国家没有政府批准禁止销售带有WiFi功能的设备。在等待合适的批准前，一些当地经销商禁用了WiFi功能。如果您处在这样的国家，请在购买前向经销商确认。** *如果你希望禁用WiFi功能，运行[此sketch](https://gist.github.com/sgk/6641198)。需要更多信息，请参考[此文章](http://forum.arduino.cc/index.php?topic=189105.0)。*  
 ![](http://www.arduino.cc/en/uploads/Main/YunParts.png)  
-Yún较其它Arduino板卡的不同之处在于它可以与Linux系统通讯，~~~它提供了一个强大的网络计算机~~~。除了像cURL这样的Linux命令，您可以编写您自己的shell和python脚本来实现~~~健壮的~~~交互。
+Yún较其它Arduino板卡的不同之处在于它可以与Linux系统通讯，它提供了一个可以用Arduino平台轻松实现而又强大的网络计算机*[offering a powerful networked computer with the ease of Arduino]*。除了像cURL这样的Linux命令，您可以编写您自己的shell和python脚本来实现健壮的交互*[robust interactions]*。
 
-Yún与Leonardo类似，其ATmega32u4芯片内置USB通讯功能，省去了额外的芯片。这让Yún可以用作计算机的鼠标和键盘~~~，但不可以用作虚拟(CDC)串口或COM端口~~~。  
+Yún与Leonardo类似，其ATmega32u4芯片内置USB通讯功能，省去了额外的芯片。这让Yún可以用作计算机的鼠标和键盘，但不可以用作虚拟(CDC)串口或COM端口*[in addition to a virtual (CDC) serial / COM port]*。
+  
 ![](http://www.arduino.cc/en/uploads/Main/BridgeInShort.png)  
-Bridge库用于实现两个处理器之间的通讯，它可以让Arduino的sketch运行shell脚本、与网络接口通讯，还可以接收AR9331发来的信息。USB~~~接口~~~、网络接口和SD卡并没有与32U4相连接，而是连接在了AR9331上，Bridge库同样可以让Arduino与这些外设进行交互。
+Bridge库用于实现两个处理器之间的通讯，它可以让Arduino的sketch运行shell脚本、与网络接口通讯，还可以接收AR9331发来的信息。USB接口、网络接口和SD卡并没有与32U4相连接，而是连接在了AR9331上，Bridge库同样可以让Arduino与这些外设进行交互。
 
 ##参数
 因为Yún有两个处理器芯片，下面分两个表介绍每一个处理器的详细参数。
@@ -89,7 +90,7 @@ OpenWrt-Yun系统本身占用了16 MB的FLASH中的9 MB存储空间。您可以�
 
 Yún上的20个数字I/O口中的每一个都可以用作输入口和输出口，[使用pinMode()](http://www.arduino.cc/en/Reference/PinMode)、 [digitalWrite()](http://www.arduino.cc/en/Reference/DigitalWrite)和[digitalRead()](http://www.arduino.cc/en/Reference/DigitalRead)函数进行相关操作。它们的工作电压为5V。每个I/O口拉电流或灌电流最大为40 mA，并内置20-50千欧的上拉电阻。此外部分IO还有其他功能：
 
-- **串口：0 (RX)、1 (TX)**。ATmega32U4的硬件串口，用于接收(RX)和发送(TX)TTL串口数据。请注意在Yún上，**Serial**类用于USB(CDC)通讯，请使用**Serial1**类来实现0和1引脚的TTL串口通讯。ATmega32U4的硬件串口已经与AR9331相连，被用于两个处理器之间的通讯。正如Linux系统常见的那样，~~~AR9331的串口用于给控制台提供访问系统的功能~~~，这意味着您可从sketch中访问Linux提供的程序和工具。
+- **串口：0 (RX)、1 (TX)**。ATmega32U4的硬件串口，用于接收(RX)和发送(TX)TTL串口数据。请注意在Yún上，**Serial**类用于USB(CDC)通讯，请使用**Serial1**类来实现0和1引脚的TTL串口通讯。ATmega32U4的硬件串口已经与AR9331相连，被用于两个处理器之间的通讯。正如Linux系统常见的那样，AR9331的串口给控制台提供了访问系统的功能*[on the serial port of the AR9331 is exposed the console for access to the system]*，这意味着您可从sketch中访问Linux提供的程序和工具。
 - **TWI：2 (SDA)、3 (SCL)**。提供TWI协议通讯，使用[Wire库](http://www.arduino.cc/en/Reference/Wire)实现。
 - **外部中断：3 (中断0)、2 (中断1)、0 (中断2)、1 (中断3)、7 (中断4)**。这些引脚可以被配置用于触发中断，可以由低电平触发、下降沿触发或者电平改变触发。详见 [attachInterrupt()](http://www.arduino.cc/en/Reference/AttachInterrupt)函数。不推荐使用 0 和 1 脚用作中断，因为它们已经与AR9331连接用于实现串口通信。此外 7 脚也不推荐使用，因为它在后期可能会用做和AR9331的握手信号。如果您坚持使用以上三个引脚作为中断引脚，请注意可能引发的冲突。
 - **PWM：3、5、6、9、10、11、13**。提供8位PWM输出，使用[analogWrite()](http://www.arduino.cc/en/Reference/AnalogWrite)函数实现。
@@ -102,7 +103,7 @@ SPI引脚也连接在AR9331的GPIO引脚上，它已经通过软件实现了SPI�
 - **AREF：**用作模拟输入的参考电压。使用[analogReference()](http://www.arduino.cc/en/Reference/AnalogReference)函数。
 ![](http://www.arduino.cc/en/uploads/Main/YunResetIllustrations.png)
 - **Yún RST：**拉低电平来复位AR9331微处理器。对AR9331复位会导致linux系统的重新启动。所有存储在RAM中的数据将会丢失并且所有运行中的程序将会中断。
-- **32U4 RST：**拉低电平来复位ATmega32U4微处理器。通常shield会在其上面添加一个复位按钮用于取代这个复位键。(Typically used to add a reset button to shields which block the one on the board.）
+- **32U4 RST：**拉低电平来复位ATmega32U4微处理器。通常shield会在其上面添加一个复位按钮用于取代这个复位键*[Typically used to add a reset button to shields which block the one on the board]*。
 - **WLAN RST：**这个复位键具有双重功能：主要用于**将WiFi还原至出厂设置**。出厂设置信息包括将WiFi改为接入点模式（AP）以及将默认的IP地址改为192.168.240.1，在此条件下您可以用您的电脑连接至SSID名称为"Arduino Yun-XXXXXXXXXXXX"字样的无线网络热点，这里的'X'对应您Yún的MAC地址。一旦连接上您可以在浏览器中的地址栏输入192.168.240.1或者 "http://arduino.local" 来访问Yún的Web控制台界面。请注意还原WiFi配置将会导致linux环境的重启。要还原WiFi配置信息您需要按下并保持WLAN RST键5秒钟。当按下按钮后WLAN蓝色指示灯将会开始闪烁并会在您释放按钮后继续保持闪烁以指示WiFi还原操作已经被识别。WLAN RST按键的第二个功能是**还原linux镜像**至出厂默认镜像，要还原linux环境，您必须按住并保持这个按钮30秒钟。请注意还原出厂镜像将会是您丢失所有保存的文件和连接在AR9331上flash存储芯片中的安装程序。
 
 Arduino引脚与ATmega32u4引脚的对应图见 [mapping between Arduino pins and ATmega32u4 ports](http://www.arduino.cc/en/Hacking/PinMapping32u4)。
@@ -129,7 +130,7 @@ Yún还具备连接到OpenWrt-Yun的USB接口。您可以通过这个接口连�
 您还可以绕过bootloader，使用[Arduino ISP](https://www.arduino.cc/en/Main/ArduinoISP)或者类似编程器通过ICSP(In-Circuit Serial Programming)接口对微处理器进行编程，详见[介绍](https://www.arduino.cc/en/Hacking/Programmer)。
 
 ##自动（软）复位和Bootloader初始化
-Yún被设计成它可以通过运行在所连电脑上的软件进行复位，而不需要在上传代码前手动按下复位按钮。复位操作会在Yún的虚拟(CDC)串口/COM端口在1200波特率的时候打开时而被触发，随后会被关闭。(The reset is triggered when the Yún's virtual (CDC) serial / COM port is opened at 1200 baud and then closed.)当复位发生时，处理器会被复位，与电脑的USB连接会被中断（这表示虚拟串口/COM端口会消失）。当处理器复位后，bootloader开始运行并持续活动8秒。Bootloader还可以通过按下Yún上的复位键而被初始化。请注意板卡第一次上电时，它会直接跳转带用户的sketch程序（如果存在的话），而不是初始化bootloader。
+Yún被设计成它可以通过运行在所连电脑上的软件进行复位，而不需要在上传代码前手动按下复位按钮。复位操作会在Yún的虚拟(CDC)串口/COM端口在1200波特率的时候打开时而被触发，随后会被关闭*[The reset is triggered when the Yún's virtual (CDC) serial / COM port is opened at 1200 baud and then closed]*。当复位发生时，处理器会被复位，与电脑的USB连接会被中断（这表示虚拟串口/COM端口会消失）。当处理器复位后，bootloader开始运行并持续活动8秒。Bootloader还可以通过按下Yún上的复位键而被初始化。请注意板卡第一次上电时，它会直接跳转带用户的sketch程序（如果存在的话），而不是初始化bootloader。
 
 因为有了Yún可以控制复位的这个方式，可以更好的让Arduino IDE试图在上传代码前进行初始化复位操作，尤其当您习惯于在给其它板卡上传代码前手动按下复位键。当然如果软件不能对板卡复位，您总是可以通过按下板卡上的复位键来启动bootloader。
 
@@ -137,7 +138,7 @@ Yún被设计成它可以通过运行在所连电脑上的软件进行复位，�
 Yún拥有一个自恢复保险丝可以保护您电脑的USB接口免受短路和过流伤害。尽管大多数电脑具有独立的内置保护功能，这个保险丝还是提供了额外层面的保护。如果USB接口上的电流大于500 mA，保险丝会自动断开电路直至短路或者过载问题消失。
 
 ##物理参数
-Yún的PCB电路板长2.7英寸，宽2.1英寸[不计USB接口(with the USB connector extending beyond the former dimension)]。四个过孔眼可以让板卡固定在物体表面或者盒子上。请注意数字引脚7和8的间距是160 mil(0.16")而不是其它引脚那样100 mil的间距。
+Yún的PCB电路板长2.7英寸，宽2.1英寸（不计USB接口）*[with the USB connector extending beyond the former dimension]*。四个过孔眼可以让板卡固定在物体表面或者盒子上。请注意数字引脚7和8的间距是160 mil(0.16")而不是其它引脚那样100 mil的间距。
 
 板卡重32克。
 
