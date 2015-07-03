@@ -27,3 +27,6 @@ opkg的一些重要参数如下：
 如果想获得软件包的相关信息，您需要使用像`list-installed`选项来显示当前安装在Yún上的软件包列表，或者使用`find`选项搜索您想要安装的软件包的名称。
 
 此外还有一些参数和选项可以和opkg工具搭配使用。了解更多opkg可以提供的功能，您可以参阅[OpenWrt网站的参考界面](http://wiki.openwrt.org/doc/techref/opkg)。
+
+-----
+<a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/"><img alt="知识共享许可协议" style="border-width:0" src="https://i.creativecommons.org/l/by-sa/4.0/88x31.png" /></a><br /><span xmlns:dct="http://purl.org/dc/terms/" href="http://purl.org/dc/dcmitype/Text" property="dct:title" rel="dct:type">Arduino Yun Reference CN</span> 由 <a xmlns:cc="http://creativecommons.org/ns#" href="https://github.com/ZuChen93/Arduino-Yun-Reference-CN" property="cc:attributionName" rel="cc:attributionURL">Chen</a> 创作，采用 <a rel="license" href="http://creativecommons.org/licenses/by-sa/4.0/">知识共享 署名-相同方式共享 4.0 国际 许可协议</a>进行许可。<br />基于<a xmlns:dct="http://purl.org/dc/terms/" href="arduino.cc" rel="dct:source">arduino.cc</a>上的作品创作。
