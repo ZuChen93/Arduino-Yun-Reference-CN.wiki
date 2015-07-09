@@ -12,7 +12,7 @@ OpenWrt-Yun是安装在Yún上基于OpenWrt的GNU/Linux操作系统，它在板�
 
 将Yún连接至您的计算机并等待几分钟。确保Yún已连接至互联网，因为此操作会需要一些额外的软件。拔下您插在Yún上的其它设备。插入MicroSD卡。
 
-<p class='frame frame' style='margin-left: auto; margin-right: auto; width: 650px; text-align: center; color: red;'> <strong><em>注意</em></strong>
+<p class='frame frame' style='margin-left: auto; margin-right: auto;  text-align: center; color: red;'> <strong><em>注意</em></strong>
 <strong><em>您的SD卡将会被格式化并且会丢失存储在其中的所有文件。
 在进行扩充Yún的磁盘空间前务必保证您已经备份了其中的数据。</em></strong>
 
