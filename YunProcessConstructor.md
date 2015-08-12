@@ -1,7 +1,7 @@
 # Process
 
 ## 描述
-Process是用于给基于所有调用Bridge进行与Yun的shell通讯操作的基类*[Process is the base class for all Bridge based calls for communicating with the Yun's shell]*。它不可以被直接调用，但是会在您使用相关的函数时被间接调用。
+Process是用于给所有基于调用Bridge进行与Yun的shell通讯操作的基类*[Process is the base class for all Bridge based calls for communicating with the Yun's shell]*。它不会被直接调用，但是会在您使用相关的函数时被间接调用。
 
 ## 函数
 - begin()
@@ -190,7 +190,7 @@ Process是用于给基于所有调用Bridge进行与Yun的shell通讯操作的�
 - len：缓冲区的长度
 
 ### 返回值
-- byte：已写入的字节数。在编程中可以不必读取这个数值*[Reading the number is optional]*。
+- *byte*类型，已写入的字节数。在编程中可以不必读取这个数值*[Reading the number is optional]*。
 
 ## peek()
 ### 描述
@@ -203,7 +203,7 @@ Process是用于给基于所有调用Bridge进行与Yun的shell通讯操作的�
 无
 
 ### 返回值
-- int类型：即将收到的首个字节（如果数据不可用会返回-1）
+- int类型：即将收到数据的首个字节（如果数据不可用会返回-1）
 
 ## flush()
 ### 描述
