@@ -122,7 +122,7 @@ Console类用于通过串口监视器模拟成的终端与Yun进行通讯。*[Co
 - len：缓冲区的长度
 
 ### 返回值
-- *byte*类型，已写入的字节数。在编程中可以不必读取这个数值*[Reading the number is optional]*。
+- *byte*类型，已写入的字节数。在编程中可以选择性的读取这个值*[Reading the number is optional]*。
 
 ## peek()
 ### 描述

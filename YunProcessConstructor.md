@@ -190,7 +190,7 @@ Process是用于给所有基于调用Bridge进行与Yun的shell通讯操作的�
 - len：缓冲区的长度
 
 ### 返回值
-- *byte*类型，已写入的字节数。在编程中可以不必读取这个数值*[Reading the number is optional]*。
+- *byte*类型，已写入的字节数。在编程中可以选择性的读取这个值*[Reading the number is optional]*。
 
 ## peek()
 ### 描述
