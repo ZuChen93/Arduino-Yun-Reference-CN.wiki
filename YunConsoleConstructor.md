@@ -1,4 +1,4 @@
-# Console
+# Console类
 
 ## 描述
 Console类用于通过串口监视器模拟成的终端与Yun进行通讯。*[Console is the base class for all Bridge based calls for communicating with the Yun through the serial monitor as if it were a termnal]*它不会被直接调用，但是会在您使用相关的函数时被间接调用。
@@ -94,7 +94,8 @@ Console类用于通过串口监视器模拟成的终端与Yun进行通讯。*[Co
 ##返回值
 可以读取的字节数
 
-### read()
+## read()
+### 描述
 读取从Console连接中发来的数据。*read()*继承自Stream类。
 
 ### 语法

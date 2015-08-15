@@ -14,7 +14,7 @@ FileIO类是用于读写Yún上SD卡的基类。它是Bridge库的一部分。�
 - rmdir()
 - remove()
 - close()
-- name()?
+- name()
 - rewindDirectory()
 - openNextFile()
 - seek()
@@ -78,7 +78,7 @@ FileIO类是用于读写Yún上SD卡的基类。它是Bridge库的一部分。�
 
 ## FileSystem.mkdir()
 ### 描述
-此函数是`mkdir`命令附加`-p`参数的包装。`FileSystem.mkdir()`可以在SD卡上创建一个命名文件夹。
+此函数是`mkdir`命令附加`-p`参数的封装。`FileSystem.mkdir()`可以在SD卡上创建一个命名文件夹。
 
 此操作通过Bridge与Linux进行通讯。
 
@@ -93,7 +93,7 @@ FileIO类是用于读写Yún上SD卡的基类。它是Bridge库的一部分。�
 
 ## FileSystem.rmdir()
 ### 描述
-此函数是`rmdir`命令的包装。`FileSystem.rmdir()`用于删除SD卡上的空文件夹。在删除有文件的文件夹前，您必须先调用`FileSystem.remove()`。
+此函数是`rmdir`命令的封装。`FileSystem.rmdir()`用于删除SD卡上的空文件夹。在删除有文件的文件夹前，您必须先调用`FileSystem.remove()`。
 
 此操作通过Bridge与Linux进行通讯。
 
@@ -108,7 +108,7 @@ FileIO类是用于读写Yún上SD卡的基类。它是Bridge库的一部分。�
 
 ## FileSystem.remove()
 ### 描述
-此函数是`rm`命令的包装。`FileSystem.remove()`用于删除SD卡上的文件。
+此函数是`rm`命令的封装。`FileSystem.remove()`用于删除SD卡上的文件。
 
 此操作通过Bridge与Linux进行通讯。
 
